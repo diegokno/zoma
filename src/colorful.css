@@ -589,6 +589,15 @@
 }
 
 .colorful-theme .support-link:hover { background: var(--peach); color: var(--accent-foreground); }
+.colorful-theme .soma-guide-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding-inline: 8px;
+  color: var(--foreground);
+  font-size: .75rem;
+  text-underline-offset: .2em;
+}
 .colorful-theme .support-icon,
 .colorful-theme .support-icon svg { width: 14px; height: 14px; }
 .colorful-theme .support-icon {

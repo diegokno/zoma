@@ -71,7 +71,8 @@ const LIBRARY_SEEN_RELEASE_KEY = "soma:library-seen-release";
 const wasReturningUser = hasStoredAppState();
 const translations = {
   es: {
-    pageTitle: "Zoma",
+    pageTitle: "Zoma | Retos y soluciones 3D para el cubo Soma",
+    somaGuide: "Guía del cubo Soma",
     pageDescription: "Retos tridimensionales exactos para el cubo Soma.",
     openLibrary: "Abrir biblioteca",
     library: "Biblioteca",
@@ -155,7 +156,8 @@ const translations = {
     closeUpdate: "Cerrar aviso",
   },
   en: {
-    pageTitle: "Zoma",
+    pageTitle: "Zoma | Soma Cube Challenges and 3D Solutions",
+    somaGuide: "Soma Cube guide",
     pageDescription: "Precise three-dimensional challenges for the Soma cube.",
     openLibrary: "Open library",
     library: "Library",
@@ -1453,6 +1455,11 @@ async function toggleFullscreen() {
 function applyLanguage() {
   document.documentElement.lang = language;
   document.title = t("pageTitle");
+  const somaGuide = document.querySelector("[data-soma-guide]");
+  if (somaGuide) {
+    somaGuide.href = language === "en" ? "/soma-cube.html" : "/cubo-soma.html";
+    somaGuide.textContent = t("somaGuide");
+  }
   document.querySelector('meta[name="description"]').content = t("pageDescription");
   document.querySelector("#menu-toggle").setAttribute("aria-label", t("openLibrary"));
   document.querySelector("#library-close").setAttribute("aria-label", t("closeLibrary"));
